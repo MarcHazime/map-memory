@@ -1,0 +1,12 @@
+{
+  "name": "map-memory",
+  "version": "1.0.0",
+  "description": "Dessine les rues de mémoire",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}

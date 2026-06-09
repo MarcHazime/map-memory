@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://nominatim.openstreetmap.org https://overpass-api.de https://overpass.kumi.systems https://overpass.openstreetmap.fr; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Map Memory</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── ÉCRAN ACCUEIL ── -->
+  <div id="screen-welcome" class="screen active">
+    <div class="welcome-inner">
+      <h1 class="logo">Map<span>Memory</span></h1>
+      <p class="tagline">Dessine les rues de mémoire</p>
+
+      <div class="search-box">
+        <input id="location-input" type="text" placeholder="Entrez une ville ou une adresse..." autocomplete="off" />
+        <button id="btn-play" class="btn-primary">Jouer</button>
+      </div>
+
+      <div class="divider"><span>ou</span></div>
+
+      <div class="random-box">
+        <input id="city-input" type="text" placeholder="Ville (ex: Bordeaux)" autocomplete="off" />
+        <button id="btn-random" class="btn-secondary">Adresse aléatoire</button>
+      </div>
+
+      <div class="timer-select">
+        <label>Durée :</label>
+        <select id="timer-select">
+          <option value="60">1 min</option>
+          <option value="120" selected>2 min</option>
+          <option value="180">3 min</option>
+          <option value="300">5 min</option>
+        </select>
+      </div>
+
+      <p id="welcome-error" class="error-msg hidden"></p>
+    </div>
+  </div>
+
+  <!-- ── ÉCRAN CHARGEMENT ── -->
+  <div id="screen-loading" class="screen">
+    <div class="loading-inner">
+      <div class="spinner"></div>
+      <p id="loading-msg">Chargement des données…</p>
+    </div>
+  </div>
+
+  <!-- ── ÉCRAN JEU ── -->
+  <div id="screen-game" class="screen">
+    <div class="game-topbar">
+      <span id="game-location" class="location-label"></span>
+      <div class="topbar-center">
+        <span id="game-timer" class="timer">2:00</span>
+      </div>
+      <button id="btn-finish" class="btn-finish">Terminer →</button>
+    </div>
+
+    <div class="game-layout">
+      <div class="toolbar">
+        <button id="tool-pen" class="tool-btn active" title="Stylo (P)">✏️</button>
+        <button id="tool-eraser" class="tool-btn" title="Gomme (E)">⬜</button>
+        <div class="separator"></div>
+        <label class="tool-label">Épaisseur</label>
+        <input id="pen-width" type="range" min="1" max="8" value="2" class="width-slider" />
+        <div class="separator"></div>
+        <button id="btn-undo" class="tool-btn" title="Annuler (Ctrl+Z)">↩</button>
+        <button id="btn-clear" class="tool-btn" title="Effacer tout">🗑</button>
+      </div>
+      <canvas id="game-canvas"></canvas>
+    </div>
+
+    <div class="game-hint">
+      Dessine les rues · Clic droit ou Espace+glisser pour naviguer · Molette pour zoomer
+    </div>
+  </div>
+
+  <!-- ── ÉCRAN RÉSULTATS ── -->
+  <div id="screen-results" class="screen">
+    <div class="results-topbar">
+      <span id="results-location" class="location-label"></span>
+      <h2 class="results-title">Résultats</h2>
+      <div></div>
+    </div>
+
+    <div class="results-layout">
+      <div class="results-left">
+        <div class="score-circle">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" class="score-bg" />
+            <circle cx="60" cy="60" r="50" class="score-arc" id="score-arc" />
+          </svg>
+          <span id="score-value">0%</span>
+        </div>
+
+        <div class="score-legend">
+          <div class="legend-item"><span class="dot green"></span> Rues trouvées</div>
+          <div class="legend-item"><span class="dot red"></span> Rues manquées</div>
+          <div class="legend-item"><span class="dot orange"></span> Hors rues</div>
+          <div class="legend-item"><span class="dot blue"></span> Données (100m)</div>
+        </div>
+
+        <div class="score-stats">
+          <div class="stat"><span id="stat-recall">0%</span><label>Couverture</label></div>
+          <div class="stat"><span id="stat-precision">0%</span><label>Précision</label></div>
+        </div>
+
+        <div class="results-actions">
+          <button id="btn-replay" class="btn-primary">Rejouer ce lieu</button>
+          <button id="btn-new" class="btn-secondary">Nouveau lieu</button>
+        </div>
+      </div>
+
+      <canvas id="results-canvas" class="results-canvas"></canvas>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
